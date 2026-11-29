@@ -5,5 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   clearScreen: false,
+  build: { license: { fileName: "third-party-js-licenses.md" } },
   server: { port: 1420, strictPort: true },
 })

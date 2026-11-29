@@ -30,7 +30,12 @@
     }
   },
   "bundle": {
-    "active": true, "resources": ["resources/approval.mjs"],
+    "active": true,
+    "resources": {
+      "resources/approval.mjs": "resources/approval.mjs",
+      "../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt",
+      "../LICENSE": "LICENSE"
+    },
     "targets": [
       "nsis"
     ],
