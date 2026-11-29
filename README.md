@@ -1,23 +1,48 @@
-# Pi GUI by Rust
+<div align="center">
 
-Pi Workspace is a Windows desktop client for your existing Pi Coding Agent. Select a project folder from the app, choose a model already configured in Pi, and work in a streaming chat.
+<h1>Pi GUI by Rust</h1>
+
+<p><strong>Your Pi setup, in a Windows desktop workspace.</strong></p>
+
+<p>
+  <a href="https://github.com/KOngphob03/pi-gui-by-Rust/actions/workflows/windows.yml"><img alt="Windows build status" src="https://github.com/KOngphob03/pi-gui-by-Rust/actions/workflows/windows.yml/badge.svg?branch=main"></a>
+  <a href="docs/INSTALLATION.md"><img alt="Platform: Windows x64" src="https://img.shields.io/badge/Windows-x64-365b45"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-365b45"></a>
+</p>
+
+<p>
+  <a href="#get-started">Get started</a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="#under-the-hood">Architecture</a> ·
+  <a href="ROADMAP.md">Roadmap</a>
+</p>
+
+</div>
 
 ![Pi Workspace welcome screen on Windows](docs/screenshots/welcome.png)
 
-## Use it
+Pi Workspace brings your existing Pi Coding Agent into a desktop app. Open a folder from Windows, select a configured model, and follow the response as it streams.
 
-1. Install [Pi Coding Agent](https://pi.dev/) and configure a provider in Pi. The current integration is developed against Pi 1.7.0.
-2. Install the Windows x64 build or launch the development build below.
-3. Select **Open project** or **Create project**. Pi runs in that directory. Your recent projects and theme preferences are saved on this computer.
-4. Choose the model from the top bar. Enter sends, Shift+Enter inserts a newline, and Stop cancels the current response. The sidebar lists saved Pi sessions for the current folder.
+## Get started
 
-Pi Workspace shows Markdown, highlighted code, reasoning blocks supplied by Pi, tool activity, and context usage when Pi reports it. Models with image input support up to two PNG, JPEG or WebP attachments per prompt.
+1. Install [Pi Coding Agent](https://pi.dev/) and [configure a provider in Pi](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/providers.md). Pi Workspace was tested with Pi 1.7.0.
+2. Open the [Windows checks workflow](https://github.com/KOngphob03/pi-gui-by-Rust/actions/workflows/windows.yml), choose a successful run on `main`, and download the `pi-workspace-windows-x64` artifact. Extract the ZIP and run the unsigned installer.
+3. Select **Open project** or **Create project**, then choose a model from the top bar. Pi starts in the folder you selected.
 
-The app starts with read-only Pi tools. Turn on **File changes and shell tools** in Settings and reopen the project to let Pi request those actions individually.
+| In Pi Workspace | What you can do |
+| --- | --- |
+| **Chat** | Follow streaming Markdown, highlighted code, and reasoning when Pi provides it. Use <kbd>Enter</kbd> to send, <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line, and **Stop** to cancel. |
+| **Projects and sessions** | Reopen recent folders and resume Pi conversations from the sidebar. |
+| **Tool activity** | Follow Pi’s tool calls in the transcript and see context usage when Pi reports it. |
+| **Image input** | Attach up to two PNG, JPEG, or WebP images when the selected model supports them. |
+| **Appearance** | Choose a light, dark, or system theme. Preferences and recent folders are stored locally. |
 
-## Build and run
+> [!NOTE]
+> Pi starts with read-only tools. Enable **File changes and shell tools** in Settings and reopen the project to approve write, edit, and shell actions individually.
 
-You need Windows 10/11 x64, Visual Studio C++ Build Tools with a Windows SDK, WebView2, Rust stable, Node.js 22.12 or later, and Bun for the frontend lockfile. See [installation](docs/INSTALLATION.md) and [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+## Build from source
+
+On Windows 10/11 x64, install Visual Studio C++ Build Tools with a Windows SDK, WebView2, Rust stable, Node.js 22.12 or later, and Bun. See the [installation guide](docs/INSTALLATION.md) for details.
 
 ```powershell
 git clone git@github.com:KOngphob03/pi-gui-by-Rust.git
@@ -26,16 +51,25 @@ bun install --frozen-lockfile
 npm run tauri dev
 ```
 
-Run `npm run tauri build` to produce the executable and NSIS installer. It uses the locally installed Pi engine and a WebView2 runtime.
+Run `npm run tauri build` to create the Windows executable and NSIS installer. The installer lands in `src-tauri/target/release/bundle/nsis/` with the default Cargo build directory.
 
-## Architecture and data
+## Under the hood
 
-React talks to Rust through Tauri's desktop command interface. Rust locates Pi and keeps one asynchronous `pi --mode rpc` subprocess for the selected workspace, with JSON Lines over standard input and output. Pi owns provider authentication and session files. The GUI stores only local preferences and project metadata.
+```mermaid
+flowchart LR
+    UI["React · TypeScript"] <-->|Tauri desktop commands| Rust["Rust · Tokio"]
+    Rust <-->|JSON Lines over stdin and stdout| Pi["Pi Coding Agent"]
+    Pi --- Data["Existing provider credentials and sessions"]
+```
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Pi RPC contract](docs/PI_RPC.md)
-- [Security and limitations](docs/SECURITY.md)
-- [Development checks](docs/DEVELOPMENT.md)
-- [Roadmap](ROADMAP.md)
+Rust locates Pi and starts one `pi --mode rpc` subprocess in the active workspace. Pi owns provider credentials and session files. The GUI saves preferences and recent project metadata locally.
 
-Provider login and custom model configuration use Pi's existing workflows. Third-party extensions, MCP servers and TUI themes are disabled in the initial GUI. Windows is the supported build target. The project code is available under the [MIT License](LICENSE).
+Provider login and custom models use Pi’s configuration. The desktop MVP disables third-party extensions and MCP servers. Pi's terminal themes apply to its terminal UI.
+
+| Project docs | What you’ll find |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) · [Pi RPC contract](docs/PI_RPC.md) | Process lifecycle, request handling, and event streaming |
+| [Security](docs/SECURITY.md) · [Development](docs/DEVELOPMENT.md) | Tool approvals, security limits, and test commands |
+| [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) | Planned work and changes by release |
+
+[MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
