@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="#download-for-windows">Download for Windows</a> ·
+  <a href="https://github.com/KOngphob03/pi-gui-by-Rust/releases/download/v0.1.0/Pi.GUI.by.Rust_0.1.0_x64-setup.exe"><strong>Download .exe</strong></a> ·
   <a href="#get-started">Get started</a> ·
   <a href="#build-from-source">Build from source</a> ·
   <a href="#under-the-hood">Architecture</a> ·
@@ -26,12 +26,11 @@ Pi Workspace brings your existing Pi Coding Agent into a desktop app. Open a fol
 
 ## Download for Windows
 
-Sign in to GitHub, open the most recent successful run in [Windows builds on `main`](https://github.com/KOngphob03/pi-gui-by-Rust/actions/workflows/windows.yml?query=branch%3Amain+is%3Asuccess), and look under **Artifacts**.
+**[Download Windows x64 installer (.exe)](https://github.com/KOngphob03/pi-gui-by-Rust/releases/download/v0.1.0/Pi.GUI.by.Rust_0.1.0_x64-setup.exe)**
 
-| Windows x64 download | Artifact name | How to run it |
-| --- | --- | --- |
-| **Installer** | `pi-workspace-windows-x64` | Extract the ZIP, then run the unsigned `-setup.exe`. |
-| **Portable** | `pi-workspace-windows-x64-portable` | Extract the entire ZIP, then open `pi-gui-by-rust.exe` from the extracted folder. |
+Run the unsigned installer to install Pi Workspace.
+
+For the **portable ZIP**, sign in to GitHub and open the most recent successful run in [Windows builds on `main`](https://github.com/KOngphob03/pi-gui-by-Rust/actions/workflows/windows.yml?query=branch%3Amain+is%3Asuccess). Under **Artifacts**, download `pi-workspace-windows-x64-portable`. Extract the entire ZIP, then open `pi-gui-by-rust.exe`.
 
 Both builds use the Pi Coding Agent installed on your computer.
 
