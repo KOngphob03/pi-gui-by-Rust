@@ -11,6 +11,7 @@
 </p>
 
 <p>
+  <a href="#download-for-windows">Download for Windows</a> ·
   <a href="#get-started">Get started</a> ·
   <a href="#build-from-source">Build from source</a> ·
   <a href="#under-the-hood">Architecture</a> ·
@@ -23,10 +24,21 @@
 
 Pi Workspace brings your existing Pi Coding Agent into a desktop app. Open a folder from Windows, select a configured model, and follow the response as it streams.
 
+## Download for Windows
+
+Sign in to GitHub, open the most recent successful run in [Windows builds on `main`](https://github.com/KOngphob03/pi-gui-by-Rust/actions/workflows/windows.yml?query=branch%3Amain+is%3Asuccess), and look under **Artifacts**.
+
+| Windows x64 download | Artifact name | How to run it |
+| --- | --- | --- |
+| **Installer** | `pi-workspace-windows-x64` | Extract the ZIP, then run the unsigned `-setup.exe`. |
+| **Portable** | `pi-workspace-windows-x64-portable` | Extract the entire ZIP, then open `pi-gui-by-rust.exe` from the extracted folder. |
+
+Both builds use the Pi Coding Agent installed on your computer.
+
 ## Get started
 
 1. Install [Pi Coding Agent](https://pi.dev/) and [configure a provider in Pi](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/providers.md). Pi Workspace was tested with Pi 1.7.0.
-2. Open the [Windows checks workflow](https://github.com/KOngphob03/pi-gui-by-Rust/actions/workflows/windows.yml), choose a successful run on `main`, and download the `pi-workspace-windows-x64` artifact. Extract the ZIP and run the unsigned installer.
+2. Launch Pi Workspace with either download above.
 3. Select **Open project** or **Create project**, then choose a model from the top bar. Pi starts in the folder you selected.
 
 | In Pi Workspace | What you can do |
