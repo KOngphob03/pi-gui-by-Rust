@@ -2,6 +2,8 @@
 
 Pi Workspace is a Windows desktop client for your existing Pi Coding Agent. Select a project folder from the app, choose a model already configured in Pi, and work in a streaming chat.
 
+![Pi Workspace welcome screen on Windows](docs/screenshots/welcome.png)
+
 ## Use it
 
 1. Install [Pi Coding Agent](https://pi.dev/) and configure a provider in Pi. The current integration is developed against Pi 1.7.0.
