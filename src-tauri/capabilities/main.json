@@ -1,0 +1,17 @@
+{
+  "identifier": "main",
+  "description": "Only the local main window may use Pi Workspace commands.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-bootstrap",
+    "allow-choose-engine",
+    "allow-set-preferences",
+    "allow-open-workspace",
+    "allow-update-recent",
+    "allow-snapshot",
+    "allow-action",
+    "allow-attach-image"
+  ]
+}

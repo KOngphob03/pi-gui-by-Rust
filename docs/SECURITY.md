@@ -1,0 +1,9 @@
+# Security
+
+The main window has an explicit list of application commands. The release content policy limits executable content to the app and network access in the webview to its local command channel. The desktop app exposes no generic filesystem or shell command. Images enter through a native picker with type and size checks. Markdown omits HTML and turns links and remote images into text.
+
+Rust executes a validated Pi program with separate arguments, never through a shell wrapper. It sets the workspace as the working directory and drains process error output without logging it. Provider credentials stay with the Pi installation. The GUI narrows RPC responses to the fields it needs and masks recognizable secrets in displayed text on a best-effort basis. A model can repeat sensitive text or use a secret format the redactor does not recognize.
+
+Pi starts with its project trust disabled, automatic network refreshes disabled, and extension discovery and MCP disabled. The app explicitly loads its bundled hook and checks registration before it allows prompts. Read-only tools are the default. If write tools are enabled, the hook blocks edit, write and Bash calls unless the user approves that call. Known credential paths passed directly to tools are denied. A confirmed Bash call can operate with the user's OS permissions, including outside the project. The workspace directory and tool hook do not provide OS isolation. Read tools can also read files outside the project if permitted by the OS. Open projects and approve commands only when you trust the data and understand the requested effects.
+
+Pi uses its normal provider configuration to make model requests and persists sessions in its normal location. Prompts, files supplied as model context, and authorized tool output can be sent to the configured provider and recorded by Pi. Pi Workspace itself adds no telemetry. The app installer is unsigned until a project signing certificate is configured.
