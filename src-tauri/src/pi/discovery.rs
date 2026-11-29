@@ -108,11 +108,27 @@ fn path_dirs() -> Vec<PathBuf> {
 
 fn npm_engine(prefix: &Path) -> Option<Engine> {
     let bin = if cfg!(windows) { "node.exe" } else { "node" };
-    let node = absolute_file(&prefix.join(bin)).or_else(|| {
-        path_dirs()
-            .iter()
-            .find_map(|dir| absolute_file(&dir.join(bin)))
-    })?;
+    let node = absolute_file(&prefix.join(bin))
+        .or_else(|| {
+            path_dirs()
+                .iter()
+                .find_map(|dir| absolute_file(&dir.join(bin)))
+        })
+        .or_else(|| {
+            // A desktop launch does not inherit the PATH changes made by a shell profile.
+            let root = env::var_os("FNM_DIR")
+                .map(PathBuf::from)
+                .filter(|path| path.is_absolute())
+                .or_else(|| {
+                    let data = if cfg!(windows) {
+                        dirs::config_dir()
+                    } else {
+                        dirs::data_local_dir()
+                    };
+                    data.map(|dir| dir.join("fnm"))
+                })?;
+            absolute_file(&root.join("aliases").join("default").join(bin))
+        })?;
     for package in PACKAGES {
         let root = prefix.join("node_modules").join(package);
         let Some(manifest) = std::fs::read(root.join("package.json"))
